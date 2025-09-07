@@ -1,0 +1,83 @@
+﻿
+@{
+    ViewBag.Title = "Edit";
+}
+
+<h2>Edit</h2>
+
+@{ 
+    if(ViewBag.udpatefail != null)
+            {
+                <script>alert(@ViewBag.udpatefail)</script>
+            }
+}
+
+
+
+
+<div class="row">
+    <div class="col-sm-3"></div>
+    <div class="col-sm-6">
+        <div class="card">
+            <div class="card-header"><h3>Edit form</h3></div>
+            <div class="card-body">
+                <form id="registerform" action="/Home/Edit" method="post">
+                    <input type="hidden" name="Id" value="@ViewBag.emp.Id" />
+                    <div class="row mb-2">
+                        <input type="text" name="Name" id="Name" class="form-control" value="@ViewBag.emp.Name" placeholder="Enter your name" required/>
+                        <span id="NameError" class="error"></span>
+                    </div>
+                    <div class="row mb-2">
+                        <input type="email" name="Email" id="Email" class="form-control" value="@ViewBag.emp.Email" placeholder="Enter your email" required/>
+                        <span id="EmailError" class="error"></span>
+                    </div>
+                    <div class="row mb-2">
+                        <select id="Did" name="Did" class="form-control" required>
+                            <option disabled selected>--select department--</option>
+                            @{
+                                foreach (System.Data.DataRow item in ViewBag.department.Rows)
+                                {
+                                    <option value="@item["Did"]" @(@ViewBag.emp.Did == (int)item["Did"]?"selected":""  )>@item["Dname"]</option>
+                                }
+                            }
+
+                        </select>
+                    </div>
+                    <div class="row mb-2">
+                        <input type="text" name="Salary" id="Salary" class="form-control" value="@ViewBag.emp.Salary" placeholder="Enter your salary" required/>
+                        <span id="SalaryError" class="error"></span>
+                    </div>
+                    <div class="row mb-2">
+                        <input type="date" max="09-06-2025" name="Joindate" id="Joindate" class="form-control" value="@ViewBag.emp.Joindate" placeholder="Enter your joining date" required/>
+                        <span id="JoindateError" class="error"></span>
+                    </div>
+                    <div class="row mb-2">
+                        <button class="btn btn-outline-info" type="submit">Register</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-3"></div>
+</div>
+
+<script>
+    document.getElementById("registerform").addEventListener("submit", function (event) {
+        document.querySelectorAll(".error").forEach(a => a.textContent() = "");
+        let isValid = true
+
+        let name = document.getElementById("Name").value.trim();
+        let email = document.getElementById("Email").value.trim();
+        let salary = document.getElementById("Salary").value.trim();
+        let joindate = document.getElementById("Joindate").value.trim();
+
+        if (name && /^[a-zA-Z]{1}[a-zA-Z]+$/.test(name)) {
+            document.getElementById("NameError").innerText() = "Name has atleast 2 charactors"
+            isValid = false
+        }
+
+        if (!isValid) {
+            event.preventDefault();
+        }
+    })
+</script>

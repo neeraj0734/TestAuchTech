@@ -1,0 +1,80 @@
+﻿@model System.Data.DataTable
+
+@{
+    ViewBag.Title = "Index";
+    int Sr = 1;
+}
+
+@{
+    if (ViewBag.udpateSuccess != null)
+    {
+        <script>alert(@ViewBag.udpateSuccess)</script>
+    }
+}
+
+<h2>Index</h2>
+
+<p>
+    @Html.ActionLink("Create New", "Create")
+</p>
+<div class="row">
+    <table class="table table-bordered table-striped table-hover">
+        <thead>
+            <tr>
+                <th>Sr</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Department</th>
+                <th>Salary</th>
+                <th>Join Date</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            @{
+                foreach (System.Data.DataRow item in Model.Rows)
+                {
+                    <tr>
+                        <td>@Sr</td>
+                        <td>@item["Name"]</td>
+                        <td>@item["Email"]</td>
+                        <td>@item["Did"]</td>
+                        <td>@item["Salary"]</td>
+                        <td>@item["Joindate"]</td>
+                        <td>
+                            @Html.ActionLink("Edit", "Edit", new { id = @item["Id"] }) |
+                            <button  class="btn btn-outline-danger deletebtn" data-id="@item["Id"]">Delete</button>
+                        </td>
+                    </tr>
+                    Sr++;
+                }
+            }
+
+        </tbody>
+
+    </table>
+</div>
+<script src="~/Scripts/jquery-3.7.0.min.js"></script>
+
+<script>
+    $(document).ready(function () {
+        $(".deletebtn").on("click", function () {
+            let id = $(this).data("id")
+            let res = confirm("Are your want to delete the record?")
+            if (res) {
+                $.ajax({
+                    url: "/Home/Delete",
+                    type: "POST",
+                    data: { Id: id },
+                    success: function (res) {
+                        alert(res.sms)
+                        location.reload();
+                    },
+                    error: function () {
+                        alert("Something went wrong!")
+                    }
+                })
+            }
+        })
+    })
+</script>
